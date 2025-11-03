@@ -13,14 +13,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.finance.android.presentation.component.TransactionItem
 import com.finance.android.presentation.viewmodel.TransactionViewModel
-import com.finance.android.presentation.viewmodel.TransactionViewModelFactory
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun TransactionsScreen(
-    viewModel: TransactionViewModel = viewModel(factory = TransactionViewModelFactory())
+    viewModel: TransactionViewModel = koinViewModel()
 ) {
     val transactions by viewModel.transactions.collectAsState()
     val isLoading by viewModel.isLoading.collectAsState()

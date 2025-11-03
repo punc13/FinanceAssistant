@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Finance Assistant</string>
+    <string name="accessibility_service_description">Автоматически анализирует банковские SMS для учета расходов</string>
 </resources>
