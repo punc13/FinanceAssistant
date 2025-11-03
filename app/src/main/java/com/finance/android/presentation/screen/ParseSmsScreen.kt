@@ -18,13 +18,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import com.finance.android.presentation.viewmodel.TransactionViewModel
-import com.finance.android.presentation.viewmodel.TransactionViewModelFactory
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ParseSmsScreen(
-    viewModel: TransactionViewModel = viewModel(factory = TransactionViewModelFactory())
+    viewModel: TransactionViewModel = koinViewModel()
 ) {
     var smsText by remember { mutableStateOf("") }
     val isLoading by viewModel.isLoading.collectAsState()

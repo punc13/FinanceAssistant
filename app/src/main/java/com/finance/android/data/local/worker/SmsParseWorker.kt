@@ -8,19 +8,20 @@ import androidx.work.workDataOf
 import com.finance.android.data.repository.TransactionRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.koin.java.KoinJavaComponent.inject
 
 class SmsParseWorker(
     context: Context,
     params: WorkerParameters
 ) : CoroutineWorker(context, params) {
 
+    private val repository: TransactionRepository by inject(TransactionRepository::class.java)
+
     override suspend fun doWork(): Result {
         return withContext(Dispatchers.IO) {
             try {
                 val smsText = inputData.getString("sms_text") ?: return@withContext Result.failure()
                 val userId = inputData.getLong("user_id", 1L) // TODO: Заменить на реальный userId
-
-                val repository = TransactionRepository()
                 val result = repository.parseSms(smsText, userId)
 
                 if (result.isSuccess) {

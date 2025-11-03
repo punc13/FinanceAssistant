@@ -1,15 +1,14 @@
 package com.finance.android.data.repository
 
-import com.finance.android.data.api.RetrofitClient
 import com.finance.android.data.api.TransactionApi
 import com.finance.android.domain.model.ApiSmsParseRequest
 import com.finance.android.domain.model.ApiTransaction
 import com.finance.android.domain.model.Transaction
 import com.finance.android.domain.model.SmsParseRequest
 
-class TransactionRepository {
-
-    private val api: TransactionApi = RetrofitClient.transactionApi
+class TransactionRepository(
+    private val api: TransactionApi
+) {
 
     suspend fun parseSms(smsText: String, userId: Long): Result<Transaction> {
         return try {
