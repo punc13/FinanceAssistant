@@ -11,11 +11,20 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.finance.android.domain.enums.TransactionType
 import com.finance.android.domain.model.Transaction
 
 @Composable
 fun TransactionItem(transaction: Transaction) {
+    val isIncome = transaction.transactionType == TransactionType.INCOME
+    val amountColor = if (isIncome) Color(0xFF4CAF50) else MaterialTheme.colorScheme.error
+    val amountText = if (isIncome)
+        "+${transaction.amount} ${transaction.currency}"
+    else
+        "-${transaction.amount} ${transaction.currency}"
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
@@ -43,9 +52,9 @@ fun TransactionItem(transaction: Transaction) {
                 )
             }
             Text(
-                text = "-${transaction.amount} ${transaction.currency}",
+                text = amountText,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.error
+                color = amountColor
             )
         }
     }
