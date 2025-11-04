@@ -14,6 +14,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 import androidx.datastore.preferences.core.Preferences
+import com.finance.android.presentation.viewmodel.AnalyticsViewModel
 
 val appModule = module {
 
@@ -37,4 +38,5 @@ val appModule = module {
     // ViewModels
     viewModel { TransactionViewModel(get()) }
     viewModel { SettingsViewModel(get()) }
+    viewModel { AnalyticsViewModel(get()) }
 }
